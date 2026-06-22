@@ -1,6 +1,7 @@
 package app.ui;
 
 import javax.swing.ImageIcon;
+import java.awt.Image;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -56,15 +57,25 @@ public class UserInterface {
 
         //TopBar
         JPanel topBar = new JPanel();
-        topBar.setPreferredSize(new Dimension(75, 75));
+        topBar.setPreferredSize(new Dimension(75, 100));
         topBar.setBackground(Color.BLUE);
         topBar.setLayout(new FlowLayout(FlowLayout.LEFT));
 
             //items
         JButton registerProgrambtn = new JButton("Register Program");
         registerProgrambtn.setFocusable(false);
+        Image scaledImage = new ImageIcon("resources/regiesterbuttonlogo.png").getImage().getScaledInstance(61, 50, Image.SCALE_SMOOTH);
+        ImageIcon rpbIcon = new ImageIcon(scaledImage);
+        registerProgrambtn.setIcon(rpbIcon);
+        registerProgrambtn.setHorizontalTextPosition(JButton.CENTER);
+        registerProgrambtn.setVerticalTextPosition(JButton.BOTTOM);
         JButton createDesktopFileOfbtn = new JButton("Create .desktop file of");
         createDesktopFileOfbtn.setFocusable(false);
+        scaledImage = new ImageIcon("resources/createdesktopicon.png").getImage().getScaledInstance(61, 50, Image.SCALE_SMOOTH);
+        ImageIcon cdfIcon = new ImageIcon(scaledImage);
+        createDesktopFileOfbtn.setIcon(cdfIcon);
+        createDesktopFileOfbtn.setHorizontalTextPosition(JButton.CENTER);
+        createDesktopFileOfbtn.setVerticalTextPosition(JButton.BOTTOM);
         JButton addIconBtn = new JButton("Add Icon");
         addIconBtn.setFocusable(false);
         addIconBtn.setEnabled(false);
