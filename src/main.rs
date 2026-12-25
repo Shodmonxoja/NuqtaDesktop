@@ -45,7 +45,10 @@ fn build_ui(app: &Application, args: &Vec<String>) {
 
   let name_input_field = Entry::new();
   name_input_field.set_hexpand(true);
-
+  if !args.is_empty() {
+    let tmp = get_name_from_argument_file(&args[0]);
+    name_input_field.set_text(tmp);
+  }
   let row1_children: Vec<Widget> = vec![name_input_field.clone().upcast()];
   let row1 = centerbox_row(name_label.clone() ,&row1_children);
   row1.set_margin_top(12);
@@ -264,6 +267,7 @@ fn build_ui(app: &Application, args: &Vec<String>) {
     window,
     #[weak]
     exec_path_field,
+    #[weak]name_input_field,
     move |_| {
       let dialog = gtk::FileDialog::builder()
         .title("Open File")
@@ -275,6 +279,10 @@ fn build_ui(app: &Application, args: &Vec<String>) {
           if let Some(path) = file.path() {
             if let Some(path_str) = path.to_str(){
               exec_path_field.set_text(path_str);
+              if name_input_field.text().trim().is_empty() {
+                let a = get_name_from_argument_file(path_str);
+                name_input_field.set_text(a);
+              }
             }
           }
         }
@@ -334,4 +342,10 @@ fn image_file_filters() -> (gio::ListStore, gtk::FileFilter) {
     filters.append(&all_filter);
 
     (filters, text_filter)
+}
+
+fn get_name_from_argument_file(file_path: &str) -> &str{
+  let i:Vec<&str> = file_path.split("/").collect();
+  let j:Vec<&str> = i[i.len()-1].split(".").collect();
+  return j[0];
 }
