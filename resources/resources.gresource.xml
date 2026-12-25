@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/xoja_studio/NuqtaDesktop">
+    <file preprocess="xml-stripblanks">org.xoja_studio.NuqtaDesktop.svg</file>
+    <file>default_icon.png</file>
+  </gresource>
+</gresources>
