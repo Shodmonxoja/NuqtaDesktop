@@ -115,3 +115,5 @@ if [[ "$result" == *"thunar"* ]]; then
 
   python3 thunar_uca_xml.py "$UCA_FILE" "$ACTION_NAME" "$ICON_PATH" "$EXEC_PATH" "$UNIQUE_ID"
 fi
+
+echo "Installation Complete"
