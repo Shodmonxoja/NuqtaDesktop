@@ -10,13 +10,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "[Desktop Entry]
 Type=Application
 Name=Nuqta Desktop
-Exec=$SCRIPT_DIR/nuqta_desktop %f
+Exec=\"$SCRIPT_DIR/nuqta_desktop\" %f
 Icon=org.xoja_studio.NuqtaDesktop
 Terminal=false
 Categories=Utilities
 " > ~/.local/share/applications/org.xoja_studio.NuqtaDesktop.desktop
 
-chmod +x $SCRIPT_DIR/nuqta_desktop
+chmod +x "$SCRIPT_DIR/nuqta_desktop"
 chmod +x ~/.local/share/applications/org.xoja_studio.NuqtaDesktop.desktop
 
 detect_file_managers() {
@@ -65,7 +65,7 @@ if [[ "$result" == *"dolphin"* ]]; then
   [Desktop Action runCustomTool]
   Name=Register the App with Nuqta Desktop
   Icon=org.xoja_studio.NuqtaDesktop
-  Exec=$SCRIPT_DIR/nuqta_desktop %f" > ~/.local/share/kio/servicemenus/org.xoja_studio.NuqtaDesktop.desktop
+  Exec=\"$SCRIPT_DIR/nuqta_desktop\" %f" > ~/.local/share/kio/servicemenus/org.xoja_studio.NuqtaDesktop.desktop
 
   chmod +x ~/.local/share/kio/servicemenus/org.xoja_studio.NuqtaDesktop.desktop
 fi
@@ -92,7 +92,7 @@ if [[ "$result" == *"nautilus"* ]]; then
   case "$reply" in
     [yY]|[yY][eE][sS])
       echo "Restarting Nautilus..."
-      nautilus -q
+      nautilus -q && nautilus &
       ;;
     [nN]|[nN][oO])
       echo "Cancelled."
@@ -114,6 +114,22 @@ if [[ "$result" == *"thunar"* ]]; then
   mkdir -p "$(dirname "$UCA_FILE")"
 
   python3 thunar_uca_xml.py "$UCA_FILE" "$ACTION_NAME" "$ICON_PATH" "$EXEC_PATH" "$UNIQUE_ID"
+  echo "Thunar must be restarted for context menu to appear"
+  read -r -p "Restart now? [Y/n] " reply
+  reply=${reply:-y}
+
+  case "$reply" in
+    [yY]|[yY][eE][sS])
+      echo "Restarting Thunar..."
+      thunar -q && thunar &
+      ;;
+    [nN]|[nN][oO])
+      echo "Cancelled."
+      ;;
+    *)
+      echo "Please answer yes or no."
+      ;;
+  esac
 fi
 
 echo "Installation Complete"
