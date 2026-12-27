@@ -20,7 +20,7 @@ impl DesktopFile{
     };
     let category_line = match &self.category {
         None => "",
-        Some(s) => &(format!("Category={s}"))
+        Some(s) => &(format!("Categories={s}"))
     };
     return format!("[Desktop Entry]\nName={}\nExec={} {}\nIcon={}\nType=Application\n{}\n{}",
       self.name, self.exec_path, et_string, self.icon_path, comment_line, category_line
