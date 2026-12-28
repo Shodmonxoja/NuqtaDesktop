@@ -6,6 +6,7 @@
 <h1>Nuqta Desktop</h1>
 
 </div>
+
 An app for Linux to help registering apps. 
 ### Context Menu is supported for these file managers:
 * **Dolphin** (KDE Plasma)
