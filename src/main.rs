@@ -2,7 +2,6 @@ use gdk::Display;
 use gtk::{prelude::*};
 use gtk::{gio, gdk, Application, ApplicationWindow, Button, glib,
   Label, Widget, Entry, CheckButton, CssProvider, IconTheme};
-use std::path::{Path};
 use std::env;
 use std::cell::{Cell};
 use std::rc::Rc;
@@ -148,6 +147,9 @@ fn build_ui(app: &Application, args: &Vec<String>) {
   last_row.set_end_widget(Some(&right_side));
 
   let column_ = gtk::Box::new(gtk::Orientation::Vertical, 8);
+  column_.set_margin_top(12);
+  column_.set_margin_bottom(12);
+
   column_.append(&row1);
   column_.append(&row2);
   column_.append(&row3);
@@ -159,7 +161,6 @@ fn build_ui(app: &Application, args: &Vec<String>) {
   let window = ApplicationWindow::builder()
     .application(app)
     .title("Nuqta Desktop")
-    .default_height(320)
     .default_width(450)
     .resizable(false)
     .child(&column_)
@@ -295,7 +296,7 @@ fn build_ui(app: &Application, args: &Vec<String>) {
 
 fn load_css() {
   let provider = CssProvider::new();
-  provider.load_from_path(Path::new("src/styles.css"));
+  provider.load_from_string(include_str!("styles.css"));
 
   gtk::style_context_add_provider_for_display(
       &Display::default().expect("Could not connect to a display."),
