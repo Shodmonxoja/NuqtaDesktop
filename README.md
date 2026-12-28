@@ -14,6 +14,6 @@ An app for Linux to help registering apps.
 * **Thunar** (XFCE)
 
 ## Installation
-1. Download the latest **.tar.gz** from releases
+1. Download the [latest **.tar.gz**](https://github.com/Shodmonxoja/NuqtaDesktop/releases/latest) from releases
 2. Extract it to somewhere you want to keep the app
 3. Run **install.sh** from terminal `./install.sh`, it adds context menu automatically
