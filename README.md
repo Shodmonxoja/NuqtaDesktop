@@ -1,10 +1,11 @@
-<div align="center">
-
+<div align=center>
 <picture>
-  <img src="resources/org.xoja_studio.NuqtaDesktop.svg" width="470" />
+  <img src="resources/org.xoja_studio.NuqtaDesktop.svg" width="200" />
 </picture>
 
-# Nuqta Desktop
+<h1>Nuqta Desktop</h1>
+
+</div>
 An app for Linux to help registering apps. 
 ### Context Menu is supported for these file managers:
 * **Dolphin** (KDE Plasma)
