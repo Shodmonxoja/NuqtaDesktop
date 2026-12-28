@@ -73,7 +73,7 @@ fi
 if [[ "$result" == *"nautilus"* ]]; then
   echo "Adding a context menu for Nautilus"
   mkdir -p ~/.local/share/nautilus/scripts
-  touch ~/.local/share/nautilus/scripts/Register_app
+  touch "$HOME/.local/share/nautilus/scripts/Register app with Nuqta Desktop"
   echo "#!/usr/bin/env bash
     set -euo pipefail
 
@@ -81,10 +81,13 @@ if [[ "$result" == *"nautilus"* ]]; then
 
     paths=\"\${NAUTILUS_SCRIPT_SELECTED_FILE_PATHS:-}\"
     [[ -n \"\$paths\" ]] || exit 0
-    if [[ -f \"\${paths[0]}\" && ! -d \"\${paths[0]}\" ]]; then
-	\"\$TARGET_BIN\" \"\${paths[0]}\"
-    fi" > ~/.local/share/nautilus/scripts/Register_app
-  chmod +x ~/.local/share/nautilus/scripts/Register_app
+
+    IFS= read -r first_path <<< \"\$paths\"
+    first_path=\"\${first_path%\$'\r'}\"
+    if [[ -f \"\$first_path\" ]]; then
+      \"\$TARGET_BIN\" \"\$first_path\"
+    fi" > "$HOME/.local/share/nautilus/scripts/Register app with Nuqta Desktop"
+  chmod +x "$HOME/.local/share/nautilus/scripts/Register app with Nuqta Desktop"
   echo "Nautilus must be restarted for context menu to appear"
   read -r -p "Restart now? [Y/n] " reply
   reply=${reply:-y}
@@ -92,7 +95,7 @@ if [[ "$result" == *"nautilus"* ]]; then
   case "$reply" in
     [yY]|[yY][eE][sS])
       echo "Restarting Nautilus..."
-      nautilus -q && nautilus &
+      nautilus -qs
       ;;
     [nN]|[nN][oO])
       echo "Cancelled."
@@ -121,7 +124,7 @@ if [[ "$result" == *"thunar"* ]]; then
   case "$reply" in
     [yY]|[yY][eE][sS])
       echo "Restarting Thunar..."
-      thunar -q && thunar &
+      thunar -q
       ;;
     [nN]|[nN][oO])
       echo "Cancelled."
