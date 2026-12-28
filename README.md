@@ -1,3 +1,9 @@
+<div align="center">
+
+<picture>
+  <img src="resources/org.xoja_studio.NuqtaDesktop.svg" width="470" />
+</picture>
+
 # Nuqta Desktop
 An app for Linux to help registering apps. 
 ### Context Menu is supported for these file managers:
